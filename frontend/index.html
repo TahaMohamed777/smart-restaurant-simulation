@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mise | Restaurant Simulation</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside id="rail" aria-label="Main navigation">
+    <a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">M</span><span>Mise<small>Restaurant Simulation</small></span></a>
+    <nav id="nav"></nav>
+    <div class="rail-footer"><span class="signal"></span> <span id="workspace-label">Local workspace</span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><button id="menu" class="icon-button mobile" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><span id="crumb">Workspace / Overview</span></div>
+      <div class="actions"><button id="theme" class="icon-button" title="Toggle color theme" aria-label="Toggle color theme">◐</button><button id="run" class="primary">▶ Run simulation</button></div>
+    </header>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="page" class="page"></div>
+  </main>
+</body>
+</html>
