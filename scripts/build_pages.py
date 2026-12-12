@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def build(destination):
     destination.mkdir(parents=True,exist_ok=True)
     for file in (ROOT/"frontend").iterdir():
-        if file.suffix in {".html",".css",".js"}:
+        if file.suffix in {".html",".css",".js",".webp"}:
             copy2(file,destination/file.name)
     copytree(ROOT/"docs",destination/"docs",dirs_exist_ok=True)
     home = destination/"index.html"

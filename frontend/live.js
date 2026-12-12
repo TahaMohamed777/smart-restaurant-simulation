@@ -146,7 +146,7 @@ export function leave() {
 }
 
 function units(k,prefix) {
-  return '<div class="units">'+Array.from({length:live.run.config.system[k]},(_,i)=>
+  return '<div class="units" data-pool="'+k+'">'+Array.from({length:live.run.config.system[k]},(_,i)=>
     '<span class="unit" data-unit="'+k+(i+1)+'">'+prefix+(i+1)+'</span>').join('')+'</div>';
 }
 
@@ -176,7 +176,7 @@ export function renderLive() {
     '<div class="zone entrance"><strong>Entrance</strong><span data-count="entry">0</span> in cashier queue</div>'+
     '<div class="zone cashier"><strong>Cashier counter</strong>'+units('cashier','C')+'</div>'+
     '<div class="zone kitchen"><strong>Kitchen</strong><span data-count="kitchen">0</span> waiting'+units('chef','CH')+units('station','S')+'</div>'+
-    '<div class="zone storage"><strong>Ingredient storage</strong><span data-count="stock"></span></div>'+
+    '<div class="zone storage"><strong>Pantry</strong><span data-count="stock"></span></div>'+
     '<div class="zone dining"><strong>Dining room</strong><span data-count="tables">0</span> waiting for a table'+units('table','T')+units('waiter','W')+'</div>'+
     '<div class="zone pickup"><strong>Delivery pickup</strong><span data-count="delivery">0</span> waiting'+units('driver','D')+'</div>'+
     '<div class="zone road"><strong>Delivery route</strong>Outbound &amp; returning</div><div class="zone exit"><strong>Exit</strong></div>'+

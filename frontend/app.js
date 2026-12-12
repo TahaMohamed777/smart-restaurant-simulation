@@ -63,9 +63,11 @@ $('#run').onclick=run;
 $('#theme').onclick=()=>{
   const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=theme;
+  $('#theme').setAttribute('aria-pressed',String(theme==='dark'));
   localStorage.setItem('mise-theme',theme);
 };
 document.documentElement.dataset.theme=localStorage.getItem('mise-theme')||'light';
+$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));
 $('#menu').onclick=()=>{
   const open=$('#rail').classList.toggle('open');
   $('#menu').setAttribute('aria-expanded',String(open));

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#242c23">
   <title>Mise | Restaurant Simulation</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
@@ -17,7 +18,7 @@
   <main>
     <header class="topbar">
       <div><button id="menu" class="icon-button mobile" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><span id="crumb">Workspace / Overview</span></div>
-      <div class="actions"><button id="theme" class="icon-button" title="Toggle color theme" aria-label="Toggle color theme">◐</button><button id="run" class="primary">▶ Run simulation</button></div>
+      <div class="actions"><button id="theme" class="icon-button" title="Toggle color theme" aria-label="Toggle color theme" aria-pressed="false">◐</button><button id="run" class="primary">▶ Run simulation</button></div>
     </header>
     <div id="notice" role="status" aria-live="polite" hidden></div>
     <div id="page" class="page"></div>

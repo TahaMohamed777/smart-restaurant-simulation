@@ -30,9 +30,11 @@ function demand(run) {
 export function overview() {
   return page('Operations overview','Restaurant performance across the latest simulated operating day.',(m,q,r)=>{
     const span=clock(0,r.config.opening).slice(0,5)+'–'+clock(r.end,r.config.opening).slice(0,5);
-    return '<div class="hero"><div><h2>Operating day</h2><p>'+esc(span)+' · Seed '+r.config.seed+
-      ' · '+r.config.system.chef+' chefs · '+r.config.system.driver+' drivers</p></div>'+
-      '<a href="#live" class="button">Open live floor →</a></div>'+
+    return '<section class="hero" aria-label="Operating day"><div class="hero-copy">'+
+      '<h2>Operating day</h2><p class="hero-hours">'+esc(span)+'</p>'+
+      '<p class="hero-staff">'+r.config.system.chef+' chefs · '+r.config.system.driver+' drivers · Seed '+r.config.seed+'</p>'+
+      '<a href="#live" class="button">Open live floor <span aria-hidden="true">→</span></a></div>'+
+      '<img class="hero-photo" src="./bistro.webp" alt="" width="1200" height="675"></section>'+
       cards([['Net profit',egp(m.net_profit),'Recognized revenue less operating cost'],['Completed orders',num(m.completed,0),num(m.arrivals,0)+' arrivals'],
         ['Average wait',num(m.avg_wait)+' min','Completed orders'],['Service rate',pct(m.service_rate),num(m.lost,0)+' lost orders']])+
       '<div class="grid wide-left">'+chart('Order flow',[['Arrivals','arrivals'],['Completions','completed']],'orders','Cumulative counts')+
