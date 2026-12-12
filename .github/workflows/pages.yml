@@ -1,0 +1,56 @@
+name: Publish Mise dashboard
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: mise-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      ready: ${{ steps.build.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Import prepared source
+        shell: bash
+        run: |
+          if [[ ! -f mise-github-pages.bundle ]]; then exit 0; fi
+          git bundle verify mise-github-pages.bundle
+          git fetch "$PWD/mise-github-pages.bundle" refs/heads/main:refs/remotes/bundle/main
+          stage=$(mktemp -d)
+          git archive refs/remotes/bundle/main | tar -x -C "$stage"
+          cp -a "$stage"/. .
+          python -B -m unittest discover -s tests
+          git rm mise-github-pages.bundle
+          git add -A
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Import Mise application and course project"
+          git push origin HEAD:main
+      - name: Build dashboard
+        id: build
+        shell: bash
+        run: |
+          if [[ ! -f scripts/build_pages.py ]]; then exit 0; fi
+          python -B -m unittest discover -s tests
+          python -B scripts/build_pages.py _site
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.build.outputs.ready == 'true'
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
